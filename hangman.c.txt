@@ -1,0 +1,84 @@
+#incude<stdio.h>
+#include<string.h>
+#define MAX_TRIES 6
+void showHangman(int wrong)
+{
+printf("\n");
+switch (wrong){
+case 0: printf("\n\n\n\n\n");break;
+case 1: printf("O\n\n\n\n");break;
+case 2: printf("O\n |\n\n\n");break;
+case 3: printf("O\n /|\n\n\n");break;
+case 4: printf("O\n /|\\\n\n\n");break;
+case 5: printf("O\n /|\\\n /\n\n");break;
+case 6: printf("O\n /|\\\n /\\\n\n");break;
+}
+}
+void showWord(char secret[],int guessed[])
+{
+int i;
+printf("Word:");
+for (i=0;secret[i]!='\0'; i++)
+{if(guessed[i]);
+else
+printf("_");
+}
+printf("\n");
+}int main()
+{
+char secret[30]="apple";
+char hint[100]="a red or green fruit that keeps the doctor away!";
+int guessed[30]={0};
+char used[26]={0};
+int wrong=0;
+char ch;
+int i, found, allGuessed;
+printf("===HANGMAN GAME===\n");
+printf("hint:%s\n",hint);
+while(wrong<MAX_TRIES)
+{
+showWord(secret,guessed);
+showHangman(wrong);
+printf("\nEnter a letter:");
+scanf("%c",&ch);
+if(ch>='A'&&ch<='Z')ch=ch+32
+if(ch<'a'||ch>'z')
+{
+printf("please enter a valid letter.\n");
+continue;
+}
+if(used[ch-'a']=1;
+found=0
+for(i=0; secret[i]!='\0';i++)
+{
+if(secret[i]==ch)
+{
+guessed[i]=1;
+found=1;
+}
+}
+if(found)
+printf("good job!'%c'is in the word.\n",ch);
+else
+{
+wrong++;
+printf("sorry,'%c'is not in the word.\n",ch);
+}
+all guessed=1;
+for(i=0;secret[i]!='\0';i++)
+{
+if(!guessed[i]){
+all guessed=0;
+break;
+}
+}
+if (allGuessed){
+printf("\nCongratulations! You guesed the word'%s'!\n",secret);
+break;
+}
+}
+if(wrong==MAX_TRIES){
+printf("\nYou lost!The word was'%s'.Better luck next time!\n",secret);
+showHangman(wrong);
+}return0;
+}
